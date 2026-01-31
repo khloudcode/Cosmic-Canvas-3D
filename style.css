@@ -1,0 +1,75 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka+One&display=swap');
+
+body {
+    margin: 0;
+    padding: 0;
+    /* خلفية متدرجة فضائية */
+    background: radial-gradient(circle at center, #001d3d 0%, #000000 100%) !important;
+    color: #ffffff;
+    font-family: 'Fredoka One', cursive; /* خط كارتوني شيك */
+    overflow-x: hidden;
+}
+
+#container3D {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    z-index: 2;
+}
+
+.section {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-left: 10%;
+    position: relative;
+    z-index: 1;
+    pointer-events: none;
+}
+
+h1 {
+    font-size: 5rem;
+    margin: 0;
+    /* لون نيون أزرق مع ظل فوشيا كارتوني */
+    color: #00f2ff; 
+    text-transform: uppercase;
+    text-shadow: 4px 4px 0px #ff007b, 0 0 20px rgba(0, 242, 255, 0.5);
+    letter-spacing: 2px;
+}
+
+p {
+    font-size: 1.6rem;
+    max-width: 600px;
+    color: #ffffff;
+    background: rgba(0, 0, 0, 0.4); 
+    padding: 15px;
+    border-radius: 20px;
+    margin-top: 15px;
+    line-height: 1.4;
+}
+
+/* الصورة الجانبية (frrr.png) مكبرة ومتحركة */
+body::after {
+    content: "";
+    position: fixed;
+    bottom: -40px; 
+    right: -40px;  
+    width: 450px; /* الحجم الجديد المكبر */
+    height: 450px;
+    background-image: url('frrr.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    z-index: 10;
+    pointer-events: none;
+    animation: floating 4s ease-in-out infinite;
+}
+
+/* حركة عوم كأنها في الفضاء */
+@keyframes floating {
+    0% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-25px) rotate(5deg); }
+    100% { transform: translateY(0px) rotate(0deg); }
+}
